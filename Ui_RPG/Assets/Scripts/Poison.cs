@@ -4,6 +4,14 @@ public class Poison : Weapon
 {
     public float poisonDamage;
     public int poisonCount;
+
+    AudioManager audioManager;
+
+    private void Awake()
+    {
+        audioManager = GameObject.FindWithTag("Audio").GetComponent<AudioManager>();
+
+    }
     public override float GetDamage()
     {
         float damage = base.GetDamage();
@@ -12,8 +20,10 @@ public class Poison : Weapon
         {
             poisonCount--;
             damage += poisonDamage;
-
+            audioManager.PlaySFX(audioManager.attackPoison);
         }
         return damage;
+
+
     }
 }
